@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { quranIndex, TOTAL_VERSES, type Surah } from "@/data/quran";
 
 function readSurah(number: number): Surah {
   return JSON.parse(
-    readFileSync(new URL(`../data/surahs/${String(number).padStart(3, "0")}.json`, import.meta.url), "utf8"),
+    readFileSync(resolve(process.cwd(), `src/data/surahs/${String(number).padStart(3, "0")}.json`), "utf8"),
   ) as Surah;
 }
 

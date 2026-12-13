@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Keep Quran source text in `src/data/surahs/` as one JSON file per surah, loaded through `src/data/quran.ts`; this preserves the complete bilingual source without placing all 6,236 verses in the initial browser bundle.
+- Keep AI study calls in `src/lib/quran-ai.functions.ts` on Lovable AI Gateway's default Responses model; verse grounding and provider error handling belong on the server.
+- Keep the procedural React Three Fiber scene in `src/components/QuranScene.tsx`, with route SSR disabled and scene colors resolved from semantic CSS tokens; this avoids hydration and theming drift.

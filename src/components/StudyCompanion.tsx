@@ -23,6 +23,12 @@ const SUGGESTIONS = [
   "Give me a thoughtful reflection question",
 ];
 
+function FormattedAnswer({ text }: { text: string }) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith("**") && part.endsWith("**") ? <strong key={index}>{part.slice(2, -2)}</strong> : part,
+  );
+}
+
 export function StudyCompanion({ surah, verse, open, onClose }: StudyCompanionProps) {
   const [mode, setMode] = useState<"ask" | "practice">("ask");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -102,7 +108,7 @@ export function StudyCompanion({ surah, verse, open, onClose }: StudyCompanionPr
         </button>
       </div>
 
-      <div className="study-context" onClick={onClose} role="presentation">
+      <div className="study-context">
         <BookOpen size={15} aria-hidden="true" />
         <span lang="ar" dir="rtl">{verse.arabic}</span>
       </div>
@@ -138,7 +144,7 @@ export function StudyCompanion({ surah, verse, open, onClose }: StudyCompanionPr
                 <span className="chat-avatar" aria-hidden="true">
                   {message.role === "assistant" ? <Sparkles size={14} /> : <User size={14} />}
                 </span>
-                <p>{message.content}</p>
+                <p>{message.role === "assistant" ? <FormattedAnswer text={message.content} /> : message.content}</p>
               </div>
             ))}
             {asking ? (
