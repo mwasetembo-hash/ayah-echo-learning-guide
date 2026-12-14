@@ -10,3 +10,6 @@
 - [ ] Add a persistent verse/surah progress tracker with a configurable daily goal.
 - [ ] Add child-friendly, verse-grounded simple explanations.
 - [ ] Reconfirm complete 6,236-verse coverage and test listening, progress, and simple explanations.
+- [ ] Add USDT TRC20 and PayPal donation instructions from the supplied details.
+- [ ] Add official Maher Zain YouTube listening; separate audio awaits licensed files.
+- [ ] Check the app on phone-sized screens and request public publication.

@@ -14,7 +14,44 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      reading_goals: {
+        Row: {
+          daily_goal: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          daily_goal?: number
+          user_id: string
+        }
+        Update: {
+          daily_goal?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      reading_verses: {
+        Row: {
+          read_day: string
+          surah_number: number
+          user_id: string
+          verse_number: number
+        }
+        ComputedFields: never
+        Insert: {
+          read_day: string
+          surah_number: number
+          user_id: string
+          verse_number: number
+        }
+        Update: {
+          read_day?: string
+          surah_number?: number
+          user_id?: string
+          verse_number?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

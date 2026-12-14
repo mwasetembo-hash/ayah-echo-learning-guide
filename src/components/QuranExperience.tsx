@@ -14,6 +14,13 @@ import { QuranScene } from "./QuranScene";
 import { StudyCompanion } from "./StudyCompanion";
 import { SurahNavigator } from "./SurahNavigator";
 import { VerseCard } from "./VerseCard";
+import { ReadingProgress } from "./ReadingProgress";
+import { ProgressAccount } from "./ProgressAccount";
+import { SupportApp } from "./SupportApp";
+import { MusicLibrary } from "./MusicLibrary";
+import { useReadingProgress } from "@/lib/use-reading-progress";
+import { useVerseRecitation } from "@/lib/recitation";
+import { verseKey } from "@/lib/reading-progress";
 
 export function QuranExperience() {
   const [selectedNumber, setSelectedNumber] = useState(1);
@@ -24,6 +31,8 @@ export function QuranExperience() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [studyOpen, setStudyOpen] = useState(false);
+  const reading = useReadingProgress();
+  const recitation = useVerseRecitation();
 
   useEffect(() => {
     let active = true;
@@ -63,6 +72,7 @@ export function QuranExperience() {
   }, [surah, verseQuery]);
 
   function selectSurah(number: number) {
+    recitation.stop();
     setSelectedNumber(number);
     setVerseQuery("");
     setStudyOpen(false);
@@ -97,6 +107,8 @@ export function QuranExperience() {
           <nav className="topnav" aria-label="Main navigation">
             <button type="button" onClick={scrollToReader}>Read</button>
             <button type="button" onClick={openCompanion}>Learn</button>
+            <button type="button" onClick={() => document.getElementById("music")?.scrollIntoView({ behavior: "smooth" })}>Music</button>
+            <button type="button" onClick={() => document.getElementById("support")?.scrollIntoView({ behavior: "smooth" })}>Support</button>
             <button type="button" className="nav-ai-button" onClick={openCompanion}>
               <Sparkles size={15} aria-hidden="true" /> Ask AI
             </button>
@@ -148,6 +160,11 @@ export function QuranExperience() {
           <p>Arabic appears first, followed immediately by the English translation. Choose any verse to begin a guided study.</p>
         </div>
 
+        <ReadingProgress progress={reading.progress} selectedSurah={selectedNumber} onGoalChange={reading.changeDailyGoal} onSelectSurah={selectSurah} />
+        <ProgressAccount signedIn={reading.signedIn} />
+        {reading.error ? <div role="alert" className="progress-error">{reading.error}<button type="button" onClick={reading.retry}>Retry loading progress</button></div> : null}
+        <p className="recitation-credit">Verse recitation: Mishary Rashid Alafasy · EveryAyah. Tap Listen on any verse; only one recitation plays at a time.</p>
+        {recitation.error ? <p role="alert" className="progress-error">{recitation.error}</p> : null}
         <div className="mobile-reader-controls">
           <label>
             <span>Choose a surah</span>
@@ -214,6 +231,11 @@ export function QuranExperience() {
                       verse={verse}
                       selected={selectedVerse?.number === verse.number}
                       onStudy={() => studyVerse(verse.number)}
+                      read={Boolean(reading.progress.readVerses[verseKey(surah.number, verse.number)])}
+                      progressBusy={reading.busy || Boolean(reading.error)}
+                      onRead={() => reading.toggleVerse(surah.number, verse.number)}
+                      recitationStatus={recitation.activeKey === verseKey(surah.number, verse.number) ? recitation.status : "idle"}
+                      onPlay={() => void recitation.toggle(surah.number, verse.number)}
                     />
                   ))}
                   {filteredVerses.length === 0 ? (
@@ -237,6 +259,8 @@ export function QuranExperience() {
 
       {studyOpen ? <button type="button" className="study-backdrop" aria-label="Close study companion" onClick={() => setStudyOpen(false)} /> : null}
 
+      <MusicLibrary onStart={recitation.stop} />
+      <SupportApp />
       <footer className="site-footer">
         <div className="footer-brand"><span aria-hidden="true">✦</span><strong>THE HOLY QURAN</strong><small lang="ar">القرآن الكريم</small></div>
         <p>English translations are interpretations of the meanings of the original Arabic Quran.</p>

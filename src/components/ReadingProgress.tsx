@@ -69,7 +69,6 @@ export function ReadingProgress({ progress, selectedSurah, onGoalChange, onSelec
           </button>
         </div>
       </div>
-      <p className="progress-privacy">Your progress and goal are saved on this device.</p>
       {expanded ? (
         <div className="surah-progress-list" id="surah-progress-list">
           {quranIndex.map((surah) => {

@@ -55,6 +55,7 @@ export function SimpleExplanation({ surah, verse, open }: SimpleExplanationProps
         <p className="simple-loading"><LoaderCircle size={16} className="spin" /> Making this verse easier to understand…</p>
       ) : null}
       {answer ? <p className="simple-answer">{answer}</p> : null}
+      {!answer && !loading && !error ? <button type="button" onClick={() => void explain()}>Explain in simple words</button> : null}
       {error ? (
         <div className="simple-error" role="alert">
           <p>{error}</p>
