@@ -168,7 +168,7 @@ export function QuranExperience() {
         <div className="mobile-reader-controls">
           <label>
             <span>Choose a surah</span>
-            <select value={selectedNumber} onChange={(event) => selectSurah(Number(event.target.value))}>
+            <select aria-label="Choose a surah" value={selectedNumber} onChange={(event) => selectSurah(Number(event.target.value))}>
               {quranIndex.map((item) => (
                 <option key={item.number} value={item.number}>{item.number}. {item.name} — {item.meaning}</option>
               ))}
@@ -219,7 +219,7 @@ export function QuranExperience() {
                 ) : null}
 
                 <div className="verse-results-summary" aria-live="polite">
-                  <span>{verseQuery ? `${filteredVerses.length} matching verses` : `${surah.verseCount} verses`}</span>
+                  <span>{verseQuery ? `${filteredVerses.length} matching verses` : `Showing ${Math.min(visibleCount, surah.verseCount)} of ${surah.verseCount} complete verses`}</span>
                   <span>Arabic · Saheeh International</span>
                 </div>
 
@@ -243,9 +243,10 @@ export function QuranExperience() {
                   ) : null}
                 </div>
                 {visibleCount < filteredVerses.length ? (
-                  <button type="button" className="show-more-button" onClick={() => setVisibleCount((count) => count + 18)}>
-                    Show more verses <ChevronDown size={16} />
-                  </button>
+                  <div className="show-all-actions">
+                    <button type="button" className="show-more-button" onClick={() => setVisibleCount((count) => count + 18)}>Show more verses <ChevronDown size={16} /></button>
+                    <button type="button" className="show-more-button" onClick={() => setVisibleCount(filteredVerses.length)}>Show all {filteredVerses.length} verses</button>
+                  </div>
                 ) : null}
               </>
             ) : null}

@@ -34,3 +34,7 @@ use the editor.
 - Keep Quran source text in `src/data/surahs/` as one JSON file per surah, loaded through `src/data/quran.ts`; this preserves the complete bilingual source without placing all 6,236 verses in the initial browser bundle.
 - Keep AI study calls in `src/lib/quran-ai.functions.ts` on Lovable AI Gateway's default Responses model; verse grounding and provider error handling belong on the server.
 - Keep the procedural React Three Fiber scene in `src/components/QuranScene.tsx`, with route SSR disabled and scene colors resolved from semantic CSS tokens; this avoids hydration and theming drift.
+- Store signed-in reading progress in owner-scoped Cloud tables; guest progress is session-only, so private progress persists across devices without exposing it publicly.
+- Keep a single verse-recitation Audio controller in the reader; individual verse cards receive its state so simultaneous verse playback cannot overlap.
+- Use visible official YouTube embeds for music, loaded only after a user click; never extract YouTube audio or claim a verified complete catalogue.
+- Keep donation recipient details in SupportApp and show transfers as unverified; external payment pages and manual wallet instructions are not payment confirmation.

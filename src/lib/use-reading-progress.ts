@@ -21,11 +21,12 @@ export function useReadingProgress() {
     queryFn: async (): Promise<ReadingProgress> => {
       if (!userId) return createDefaultProgress();
       const readVerses: Record<string, string> = {};
-      for (let offset = 0; offset < 6236; offset += 1000) {
-        const { data, error } = await supabase.from("reading_verses").select("surah_number, verse_number, read_day").eq("user_id", userId).order("surah_number").order("verse_number").range(offset, offset + 999);
+      for (let offset = 0; offset < 6236;) {
+        const { data, error, count } = await supabase.from("reading_verses").select("surah_number, verse_number, read_day", { count: "exact" }).eq("user_id", userId).order("surah_number").order("verse_number").range(offset, offset + 999);
         if (error) throw new Error("Your saved progress could not be loaded. Please retry.");
         for (const v of data) readVerses[verseKey(v.surah_number, v.verse_number)] = v.read_day;
-        if (data.length < 1000) break;
+        offset += data.length;
+        if (data.length === 0 || (count !== null && offset >= count)) break;
       }
       const goal = await supabase.from("reading_goals").select("daily_goal").eq("user_id", userId).maybeSingle();
       if (goal.error) throw new Error("Your saved goal could not be loaded. Please retry.");

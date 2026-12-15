@@ -59,7 +59,7 @@ export function ReadingProgress({ progress, selectedSurah, onGoalChange, onSelec
         </div>
         <div className="progress-actions">
           <label>Daily goal
-            <select value={progress.dailyGoal} onChange={(event) => onGoalChange(Number(event.target.value))}>
+            <select aria-label="Daily goal" value={progress.dailyGoal} onChange={(event) => onGoalChange(Number(event.target.value))}>
               {DAILY_GOAL_OPTIONS.map((goal) => <option key={goal} value={goal}>{goal} verses</option>)}
               {!DAILY_GOAL_OPTIONS.includes(progress.dailyGoal as (typeof DAILY_GOAL_OPTIONS)[number]) ? <option value={progress.dailyGoal}>{progress.dailyGoal} verses</option> : null}
             </select>
